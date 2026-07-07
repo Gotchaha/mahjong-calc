@@ -19,6 +19,7 @@ import { withDefaults } from './rules';
 export * from './types';
 export * as tiles from './tiles';
 export { DEFAULT_RULES, withDefaults } from './rules';
+export { basePointsFor, scorePayments } from './score';
 export type { Parse, ParsedSet, StandardParse, WaitType } from './decompose';
 
 function err(error: CalcError['error'], detail: string): CalcError {

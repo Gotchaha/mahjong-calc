@@ -39,25 +39,38 @@ export function calcFu(
 
   for (const set of parse.sets) {
     if (set.type === 'run') continue;
-    let fu = isTerminalOrHonor(set.baseKind) ? 4 : 2;
+    const yaochuu = isTerminalOrHonor(set.baseKind);
+    let fu = yaochuu ? 4 : 2;
     if (set.concealed) fu *= 2;
     if (set.type === 'kan') fu *= 4;
-    items.push({ type: 'meld', fu, kinds: setKinds(set.type, set.baseKind) });
+    const meldKind =
+      set.type === 'kan' ? (set.concealed ? 'ankan' : 'minkan') : set.concealed ? 'anko' : 'minko';
+    items.push({ type: 'meld', fu, kinds: setKinds(set.type, set.baseKind), meldKind, yaochuu });
   }
 
   const { pairKind } = parse;
   const isSeat = pairKind === windTileKind(ctx.seatWind);
   const isRound = pairKind === windTileKind(ctx.roundWind);
   if (isDragon(pairKind)) {
-    items.push({ type: 'pair', fu: 2, kinds: [pairKind, pairKind] });
+    items.push({ type: 'pair', fu: 2, kinds: [pairKind, pairKind], pairReason: 'dragon' });
   } else if (isSeat && isRound) {
-    items.push({ type: 'pair', fu: rules.doubleWindPairFu, kinds: [pairKind, pairKind] });
+    items.push({
+      type: 'pair',
+      fu: rules.doubleWindPairFu,
+      kinds: [pairKind, pairKind],
+      pairReason: 'doubleWind',
+    });
   } else if (isSeat || isRound) {
-    items.push({ type: 'pair', fu: 2, kinds: [pairKind, pairKind] });
+    items.push({
+      type: 'pair',
+      fu: 2,
+      kinds: [pairKind, pairKind],
+      pairReason: isSeat ? 'seatWind' : 'roundWind',
+    });
   }
 
   if (parse.wait === 'kanchan' || parse.wait === 'penchan' || parse.wait === 'tanki') {
-    items.push({ type: 'wait', fu: 2 });
+    items.push({ type: 'wait', fu: 2, waitType: parse.wait });
   }
 
   if (ctx.winType === 'tsumo' && !hasPinfu) items.push({ type: 'tsumo', fu: 2 });

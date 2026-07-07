@@ -143,6 +143,14 @@ export interface FuItem {
   fu: number;
   /** For 'meld': the set it refers to, as sorted tile kinds. */
   kinds?: TileKind[];
+  /** For 'meld': which kind of set earned the fu. */
+  meldKind?: 'minko' | 'anko' | 'minkan' | 'ankan';
+  /** For 'meld': terminal/honor set (doubles the fu). */
+  yaochuu?: boolean;
+  /** For 'wait': which closed wait earned the 2 fu. */
+  waitType?: 'kanchan' | 'penchan' | 'tanki';
+  /** For 'pair': why the pair earned fu. */
+  pairReason?: 'dragon' | 'seatWind' | 'roundWind' | 'doubleWind';
 }
 
 export type LimitTier =

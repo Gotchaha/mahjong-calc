@@ -373,6 +373,10 @@ describe('rule switches and errors', () => {
     expect(calculate(makeHand('23567m234p56799s', '4m'), makeCtx({ ippatsu: true }))).toMatchObject(
       { ok: false, error: 'invalid-context' },
     );
+    // A robbed kan tile is not a discard, so chankan + houtei is impossible.
+    expect(
+      calculate(makeHand('23567m234p56799s', '4m'), makeCtx({ chankan: true, lastTile: true })),
+    ).toMatchObject({ ok: false, error: 'invalid-context' });
   });
 
   it('rejects non-winning shapes', () => {

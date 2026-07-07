@@ -95,6 +95,9 @@ function validateContext(hand: HandInput, ctx: WinContext, isMenzen: boolean): C
   if (ctx.chankan && ctx.winType !== 'ron') {
     return err('invalid-context', 'Chankan requires ron');
   }
+  if (ctx.chankan && ctx.lastTile) {
+    return err('invalid-context', 'A robbed kan tile is not a discard, so houtei is impossible');
+  }
   if (ctx.tenhou && ctx.chihou) {
     return err('invalid-context', 'Tenhou and chihou are mutually exclusive');
   }

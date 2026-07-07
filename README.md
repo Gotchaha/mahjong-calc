@@ -5,7 +5,7 @@ static web app. Lay out the winning hand with tile graphics, set the game contex
 the yaku list, itemized fu breakdown, and final points — including what each player pays —
 with the relevant cells highlighted in the han/fu/point reference tables.
 
-**Live app**: https://luyiming.github.io/mahjong-calc/ (installable as a PWA, works offline)
+**Live app**: https://gotchaha.github.io/mahjong-calc/ (installable as a PWA, works offline)
 
 ## Features
 
